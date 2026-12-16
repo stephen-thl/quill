@@ -3,9 +3,8 @@
 Two stages of one project, each in its own folder and each runnable on its
 own.
 
-**Note on this public version.** A few files of the RV32I core are left out
-(`02_riscv/hdl/rtl/core.sv`, the four `hazard*.sv` files, `instr_decode.sv` and
-`hvl/unit/tb_instr_decode.sv`), so `02_riscv` shows the design and its
+**Note on this public version.** `02_riscv/hdl/rtl/core.sv`, the pipeline that
+connects the RV32I blocks, is left out, so `02_riscv` shows the design and its
 verification but does not build a complete CPU. See
 [`02_riscv/README.md`](02_riscv/README.md); the full sources are available on
 request.

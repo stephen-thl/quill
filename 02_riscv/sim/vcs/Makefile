@@ -18,8 +18,8 @@
 #
 #   Unit testbenches
 #   make unit              every unit in UNITS                      -> unit/
-#   make unit U=<unit>     one unit (alu, branch_comp, imm_gen, instr_reg,
-#                          memory, pc, regfile; cpu needs the full core)
+#   make unit U=<unit>     one unit (alu, branch_comp, imm_gen, instr_decode,
+#                          instr_reg, memory, pc, regfile; cpu needs core.sv)
 #   make wave_unit U=<u>   open unit/<u>.fsdb in Verdi
 #
 #   make clean             remove everything this flow produced
@@ -67,13 +67,14 @@ UNIT_DIR = ../../hvl/unit
 TB_TOP   = tb_top
 
 # unit name -> top module
-# instr_decode is not in the public version; cpu needs core (not in the public
-# version either), so it is left out of the default list
-UNITS ?= alu branch_comp imm_gen instr_reg memory pc regfile
+# cpu needs core.sv, which is not in the public version, so it is left out of
+# the default list
+UNITS ?= alu branch_comp imm_gen instr_decode instr_reg memory pc regfile
 U     ?= $(UNITS)
 TOP_alu          = tb_alu
 TOP_branch_comp  = tb_branch_comp
 TOP_imm_gen      = tb_imm_gen
+TOP_instr_decode = tb_instr_decode
 TOP_instr_reg    = tb_instr_reg
 TOP_memory       = tb_memory
 TOP_pc           = tb_pc

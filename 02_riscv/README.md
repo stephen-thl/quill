@@ -12,13 +12,11 @@ instructions (plus ECALL / EBREAK to halt), verified two ways:
 Checking the result of every instruction, and running the riscv-tests
 rv32ui suite against Spike, are ongoing.
 
-**Note on this public version.** Four parts of the RTL are left out:
-`hdl/rtl/core.sv` (the pipeline itself), the hazard unit (`hazard.sv`,
-`hazard_dependency.sv`, `hazard_forward.sv`, `hazard_stall.sv`), the decoder
-`hdl/rtl/instr_decode.sv`, and its unit testbench `hvl/unit/tb_instr_decode.sv`.
-They are described below. The other blocks and their unit testbenches build
-and pass (`make unit`); the whole-CPU tests (`tb_cpu`, the UVM testbench) need
-the full core, and their results below were recorded with it. The full sources
+**Note on this public version.** `hdl/rtl/core.sv` (the pipeline that
+connects the blocks) is left out; it is described below. Every other block
+and its unit testbench builds and passes (`make unit`); the whole-CPU tests
+(`tb_cpu`, the UVM testbench) need `core.sv`, and their results below were
+recorded with it. The full sources
 are available on request.
 
 ## Directory layout
@@ -31,13 +29,18 @@ are available on request.
 │   └── rtl/
 │       ├── cpu.sv                core + instruction / data memory (testbench top)
 │       ├── core.sv               the pipeline, memory ports out (synthesis top) [not public]
-│       ├── pc.sv, instr_reg.sv   IF, IF/ID
-│       ├── instr_decode.sv [not public], imm_gen.sv, regfile.sv, branch_comp.sv     ID
-│       ├── alu.sv                EX
+│       ├── pc.sv, instr_reg.sv
+│       ├── instr_decode.sv
+│       ├── imm_gen.sv
+│       ├── regfile.sv
+│       ├── branch_comp.sv
+│       ├── alu.sv
 │       ├── memory.sv             byte-lane load / store, access faults
-│       ├── pipe_id_ex.sv, pipe_ex_mem.sv, pipe_mem_wb.sv
+│       ├── pipe_id_ex.sv
+│       ├── pipe_ex_mem.sv
+│       ├── pipe_mem_wb.sv
 │       └── hazard.sv             hazard unit: hazard_dependency (register compares),
-│                                 hazard_forward (bypass selects), hazard_stall (stalls) [not public]
+│                                 hazard_forward (bypass selects), hazard_stall (stalls)
 ├── hvl/
 │   ├── uvm/                      UVM testbench (top: tb_top)
 │   │   ├── instruction.sv        one RV32I instruction: fields, constraints, encode / decode
@@ -49,7 +52,7 @@ are available on request.
 │   │   ├── rv_env.sv, rv_test.sv monitor -> coverage; test
 │   │   └── tb_top.sv             generate + load program, run_test, trick-box, checks
 │   ├── uvm_lib/                  UVM packed for Verilator 5.054 (Verilator flow only)
-│   └── unit/                     tb_alu, tb_branch_comp, tb_imm_gen, tb_instr_decode [not public],
+│   └── unit/                     tb_alu, tb_branch_comp, tb_imm_gen, tb_instr_decode,
 │                                 tb_instr_reg, tb_memory, tb_pc, tb_regfile;
 │                                 tb_cpu (directed programs on the whole CPU)
 └── sim/
@@ -222,7 +225,7 @@ make cov                     # merged coverage (VCS: urgReport/, Verilator: fcov
 make wave SEED=3             # Surfer (wave.vcd) / Verdi (wave.fsdb)
 
 # Unit testbenches
-make unit                    # the 7 blocks in this repository     -> unit/
+make unit                    # the 8 blocks in this repository     -> unit/
 make unit U=alu
 make wave_unit U=alu
 
