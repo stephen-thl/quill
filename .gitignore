@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+
+# ---- simulation outputs (sim/vcs, sim/verilator) ----------------------------
+# logs and waveforms
+*.log
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+
+# Verilator
+obj_dir/
+
+# VCS + Verdi
+simv
+simv*
+*.daidir/
+csrc/
+DVEfiles/
+verdiLog/
+ucli.key
+vc_hdrs.h
+tr_db.log
+novas.conf
+novas.rc
+novas_dump.log
+verdi_config_file
+
+# regression and coverage outputs
+regress/
+*.vdb/
+urgReport*/
+vdCovLog/
+cov_annotated/
+coverage*.dat
+merged.dat
+fcov_report.txt
+
+# per-run outputs: random programs, ISS traces, unit-test builds
+*/sim/*/out/
+*/sim/*/unit/
+gen_prog.dat
