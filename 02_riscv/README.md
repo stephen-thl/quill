@@ -12,13 +12,6 @@ instructions (plus ECALL / EBREAK to halt), verified two ways:
 Checking the result of every instruction, and running the riscv-tests
 rv32ui suite against Spike, are ongoing.
 
-**Note on this public version.** `hdl/rtl/core.sv` (the pipeline that
-connects the blocks) is left out; it is described below. Every other block
-and its unit testbench builds and passes (`make unit`); the whole-CPU tests
-(`tb_cpu`, the UVM testbench) need `core.sv`, and their results below were
-recorded with it. The full sources
-are available on request.
-
 ## Directory layout
 
 ```
