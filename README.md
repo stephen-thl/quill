@@ -3,12 +3,6 @@
 Two stages of one project, each in its own folder and each runnable on its
 own.
 
-**Note on this public version.** `02_riscv/hdl/rtl/core.sv`, the pipeline that
-connects the RV32I blocks, is left out, so `02_riscv` shows the design and its
-verification but does not build a complete CPU. See
-[`02_riscv/README.md`](02_riscv/README.md); the full sources are available on
-request.
-
 | Folder | What it is |
 |--------|------------|
 | [`01_mips/`](01_mips/) | A 5-stage pipelined MIPS core with the instructions `add`, `sub`, `and`, `or`, `slt`, `lw`, `sw`, `addi`, `beq`, `j` and two custom ones, `MULADD` and `PERFMON`. Verified by a UVM testbench that runs constrained-random programs and collects functional coverage on the instructions that actually execute (4 covergroups, plus code coverage on VCS), and by a trace comparison against a Python instruction-set simulator on directed assembly programs. |
